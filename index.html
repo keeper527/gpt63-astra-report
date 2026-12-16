@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 Astra 会击穿具身仿真吗？｜汇报材料</title>
+<style>
+  :root{
+    --ink:#12202e; --ink2:#3d4f61; --muted:#74869a; --line:#e3e9f0;
+    --bg:#f4f7fb; --card:#ffffff; --accent:#0b6bcb; --accent-soft:#e8f1fb;
+    --green:#0e8f5b; --green-soft:#e6f6ee; --amber:#b45309; --amber-soft:#fdf1de;
+    --red:#b42318; --red-soft:#fdecea;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 64px}
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(135deg,#0d2438 0%,#123a5c 55%,#0b6bcb 100%);
+    color:#fff;padding:56px 20px 48px;margin-bottom:28px}
+  .hero-inner{max-width:920px;margin:0 auto}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    padding:5px 12px;border-radius:999px;margin-bottom:20px;opacity:.95}
+  .hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.28;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:#8fd0ff}
+  .hero p.sub{margin:0;font-size:clamp(15px,2vw,18px);color:#cfe1f2;max-width:760px}
+  .hero .meta{margin-top:22px;font-size:13px;color:#9fc0dc;display:flex;flex-wrap:wrap;gap:8px 20px}
+  /* ---------- cards ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:0 0 22px;
+    box-shadow:0 1px 2px rgba(16,32,48,.04)}
+  .sec-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);border-radius:6px;padding:2px 9px;letter-spacing:.04em;margin-bottom:10px}
+  h2{font-size:clamp(20px,2.6vw,26px);margin:0 0 12px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:17px;margin:22px 0 8px;font-weight:700}
+  p{margin:0 0 12px;color:var(--ink2)}
+  p.lead{font-size:17px;color:var(--ink)}
+  strong{color:var(--ink)}
+  a{color:var(--accent);text-decoration:none;word-break:break-all}
+  a:hover{text-decoration:underline}
+  ul{margin:0 0 6px;padding-left:20px;color:var(--ink2)}
+  li{margin:5px 0}
+  /* ---------- conclusion strip ---------- */
+  .conclusion{border-left:5px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0;
+    padding:22px 26px;margin-bottom:22px;box-shadow:0 1px 2px rgba(16,32,48,.04)}
+  .conclusion h2{margin-bottom:10px}
+  .conclusion ol{margin:0;padding-left:22px}
+  .conclusion li{margin:7px 0;color:var(--ink);font-size:16.5px}
+  /* ---------- KPI grid ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:6px 0 4px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
+    box-shadow:0 1px 2px rgba(16,32,48,.04)}
+  .kpi .num{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--accent)}
+  .kpi .num small{font-size:.5em;font-weight:700}
+  .kpi .lbl{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .kpi .delta{font-size:12px;font-weight:700;color:var(--green);background:var(--green-soft);
+    display:inline-block;border-radius:5px;padding:1px 7px;margin-top:8px}
+  .kpi .delta.warn{color:var(--amber);background:var(--amber-soft)}
+  /* ---------- table ---------- */
+  .tbl-wrap{overflow-x:auto;margin:8px 0 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  th{background:#f7fafd;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .up{color:var(--green);font-weight:700}
+  .down{color:var(--muted)}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:5px}
+  .badge.g{background:var(--green-soft);color:var(--green)}
+  .badge.a{background:var(--amber-soft);color:var(--amber)}
+  .badge.r{background:var(--red-soft);color:var(--red)}
+  /* ---------- timeline ---------- */
+  .tl{list-style:none;padding:0;margin:8px 0 4px;position:relative}
+  .tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .tl li{position:relative;padding:0 0 16px 30px;margin:0;color:var(--ink2)}
+  .tl li:last-child{padding-bottom:0}
+  .tl li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent)}
+  .tl .d{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em;display:block}
+  /* ---------- quote ---------- */
+  .quote{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;
+    padding:16px 20px;margin:14px 0}
+  .quote p{margin:0;color:#6b3d05;font-size:16px}
+  .quote .who{display:block;margin-top:6px;font-size:12.5px;color:#94641a}
+  /* ---------- two-col ---------- */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .panel{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fbfdff}
+  .panel h4{margin:0 0 6px;font-size:15px;font-weight:700}
+  .panel p,.panel li{font-size:14.5px}
+  .panel.warn{border-color:#f5d9a8;background:#fffaf1}
+  .panel.good{border-color:#bfe6d2;background:#f5fcf8}
+  /* ---------- verdict ---------- */
+  .verdict{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);
+    border-radius:0 14px 14px 0;padding:22px 26px;margin-bottom:22px}
+  .verdict .big{font-size:clamp(17px,2.4vw,21px);font-weight:800;color:var(--ink);line-height:1.5;margin:0}
+  /* ---------- sources ---------- */
+  .src{font-size:13.5px;color:var(--muted)}
+  .src li{margin:7px 0}
+  .src a{font-size:13px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:32px;line-height:1.8}
+  @media print{
+    body{background:#fff}
+    .hero{background:#0d2438 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.kpi,.verdict,.conclusion{break-inside:avoid;box-shadow:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px 48px}
+    .card{padding:18px 16px;border-radius:12px}
+    .hero{padding:40px 16px 34px}
+    th,td{padding:9px 10px;font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">汇报材料 · 具身智能 · 2026.12</span>
+    <h1>GPT-6.3 Astra 会<em>击穿具身仿真</em>吗？</h1>
+    <p class="sub">从群核 2026 空间智能峰会说起：通用大模型已能造 3D，但物理世界的数据缺口还在——这件事到底影响什么。</p>
+    <div class="meta">
+      <span>📅 2026-12-16</span>
+      <span>📄 依据：公众号报道 + 公开评测</span>
+      <span>🧭 结论：分工重构，不是替代</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 一句话结论 -->
+  <div class="conclusion">
+    <h2>先给结论</h2>
+    <ol>
+      <li><strong>「GPT 吃掉仿真」是标题党</strong>，但「生成/建模这一层被通用模型商品化」是真的。</li>
+      <li><strong>具身真机能力确实在大幅跃升</strong>：18 项真机任务成功率 45.6% → 67.8%，灵巧手 86.7%，AA-Robotics 96 分。</li>
+      <li><strong>护城河正在转移</strong>：从「会不会画 3D」转向「真实世界数据 + 物理参数校准 + sim2real 闭环」。</li>
+      <li><strong>厂商的「数据差 1000 倍」要打折听</strong>：这是站台方的说法，但「能画 ≠ 能算」这个判断本身是成立的。</li>
+    </ol>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="num">67.8<small>%</small></div>
+      <div class="lbl">18 项真机任务成功率（Average, Current Robotics）</div>
+      <span class="delta">6.2 版 45.6% · +22.2pt</span>
+    </div>
+    <div class="kpi">
+      <div class="num">96</div>
+      <div class="lbl">AA-Robotics v0.1 机器人操作基准</div>
+      <span class="delta">6.2 版 79 分 · +17</span>
+    </div>
+    <div class="kpi">
+      <div class="num">86.7<small>%</small></div>
+      <div class="lbl">灵巧手（Wuji）任务成功率</div>
+      <span class="delta">6.2 版 66.7% · +20pt</span>
+    </div>
+    <div class="kpi">
+      <div class="num">43.3<small>%</small></div>
+      <div class="lbl">湿实验室「难」任务成功率（Mecka WetLabs）</div>
+      <span class="delta">9 月为 0% · 3 个月翻上去</span>
+    </div>
+    <div class="kpi">
+      <div class="num">90.6<small>%</small></div>
+      <div class="lbl">LVBench 长视频理解，单次成本 $5.11 → $0.26</div>
+      <span class="delta">成本降约 95%</span>
+    </div>
+    <div class="kpi">
+      <div class="num">78.5<small>%</small></div>
+      <div class="lbl">开放数学研究题（Persistent 模式 · 最长 24h）</div>
+      <span class="delta">Max effort 67.3%</span>
+    </div>
+  </div>
+
+  <!-- 事件 -->
+  <section class="card" style="margin-top:22px">
+    <span class="sec-tag">01 · 事件</span>
+    <h2>为什么行业突然在问这个问题？</h2>
+    <ul class="tl">
+      <li><span class="d">此前 · 李飞飞团队 Atlas</span>把生成和重建放进同一框架：一张照片或几十帧手机画面，就能补全遮挡、输出可自由探索的 3D 高斯世界，直接拿给机器人做 Real-to-Sim。</li>
+      <li><span class="d">12 月 11 日 · GPT-6.3 Astra 发布</span>对着一张平面参考图或蓝图，就能重建包含大量独立部件的<strong>可编辑 3D 场景</strong>，直接驱动 Blender 和 Three.js，甚至自己看渲染图检查穿模、比例，回头改代码修正。</li>
+      <li><span class="d">12 月 15 日 · 群核科技 2026 空间智能峰会</span>发布 <strong>SpatialVerse</strong> 物理 AI 训练解决方案，正面回答「大模型这么强，仿真和空间数据公司还有没有生存空间」。</li>
+    </ul>
+    <p style="margin-top:8px;margin-bottom:0"><strong>尖锐的问题</strong>：连 3D 重建和渲染自检都能自己跑通了，GPT-6.3 Astra 会不会进一步<strong>击穿具身仿真</strong>？</p>
+  </section>
+
+  <!-- 具身成绩 -->
+  <section class="card">
+    <span class="sec-tag">02 · 具身真机成绩</span>
+    <h2>从桌面机械臂到人形：这一代的实测跃升</h2>
+    <p class="lead">截至 12 月 15 日，至少 9 家公司或机构公布了 GPT-6.3 Astra 的机器人演示或评测。核心数据来自上海具身智能公司元流（Current Robotics）的 <strong>CurrentDojo</strong> 跨本体真机评测：</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>本体 / 任务</th><th class="num">GPT-6.2 Astra</th><th class="num">GPT-6.3 Astra</th><th class="num">提升</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>固定双臂（8 项）</td><td class="num">25.0%</td><td class="num"><strong>57.5%</strong></td><td class="num up">+32.5pt</td></tr>
+          <tr><td>灵巧手（3 项）</td><td class="num">66.7%</td><td class="num"><strong>86.7%</strong></td><td class="num up">+20.0pt</td></tr>
+          <tr><td>移动双臂（4 项）</td><td class="num">60.0%</td><td class="num"><strong>75.0%</strong></td><td class="num up">+15.0pt</td></tr>
+          <tr><td>宇树 G1 人形（3 项）</td><td class="num">60.0%</td><td class="num"><strong>66.7%</strong></td><td class="num up">+6.7pt</td></tr>
+          <tr><td><strong>全部 18 项</strong></td><td class="num">45.6%</td><td class="num"><strong>67.8%</strong></td><td class="num up">+22.2pt</td></tr>
+          <tr><td>对照：Gemini 4 Neon</td><td class="num" colspan="2">34.4%（全部 18 项）</td><td class="num down">约为 Astra 一半</td></tr>
+          <tr><td>对照：Claude Fable 5.2</td><td class="num" colspan="2">27.2%（全部 18 项）</td><td class="num down">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cols" style="margin-top:6px">
+      <div class="panel good">
+        <h4>更硬的「难任务」也在被啃下来</h4>
+        <ul>
+          <li><strong>Mecka WetLabs</strong>（真实湿实验室 9 项、360 次真机）：YAM 双臂 46.1% → <strong>66.7%</strong>，非失败率 92.2%；难任务 9 月 0% → 12 月 <strong>43.3%</strong>。</li>
+          <li>五指手（Dexmate+Sharpa）：成功率 <strong>20.0%</strong>（+38.5% 相对），单次响应时间快 20%，保护性急停从 2,942 次降到 386 次。</li>
+          <li><strong>Kinex 仿真</strong>：双臂 42 项任务各两种摆法、84 次仿真，77.4% → <strong>91.7%</strong>。</li>
+          <li>仿真 50 个散落方块：6.2 逐个夹，6.3 学会就地找工具<strong>一扫一排</strong>。</li>
+        </ul>
+      </div>
+      <div class="panel warn">
+        <h4>别只看成功率：慢和贵还在</h4>
+        <ul>
+          <li>单次模型调用 6.3 平均 <strong>8.17 秒</strong>（6.2 为 13.08 秒），明显更快。</li>
+          <li>但单次试验成本 <strong>$7.27</strong>（6.2 为 $4.03），更会跑也更烧钱。</li>
+          <li>实操仍慢：双臂拧开一个瓶盖，整个流程 <strong>16 分钟</strong>（首次就成功，但耗时远超人类）。</li>
+          <li>CurrentDojo 也显示：人形机器人上的提升幅度（+6.7pt）明显小于桌面双臂。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 其他领域 -->
+  <section class="card">
+    <span class="sec-tag">03 · 不止具身</span>
+    <h2>其他领域的成绩单：旗舰升级的含金量</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>基准 / 领域</th><th class="num">GPT-6.3 Astra</th><th>对比（同表）</th><th>看点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Terminal-Bench 4.1（Agent 编程）</td><td class="num"><strong>67.3%</strong></td><td>Fable 5.2 65.8% · Gemini 4 Neon 61.2%</td><td>单任务成本 $4.40，Fable 为 $49.98</td></tr>
+          <tr><td>Vals Index v2.3（专业工作）</td><td class="num">71.7%</td><td>Fable 5.2 70.4% · Opus 5.5 68.6%</td><td>独立 Vals 评测 71.72%（第一）</td></tr>
+          <tr><td>AA Intelligence Index</td><td class="num">64.0</td><td>Fable 5.2 64.8（第一）</td><td>第二；成本 $6.13 vs $26.54</td></tr>
+          <tr><td>LVBench（小时级视频）</td><td class="num">90.6%</td><td>6.2 版 89.5%</td><td>单次问答成本 $5.11 → $0.26</td></tr>
+          <tr><td>开放数学研究题（Persistent）</td><td class="num">78.5%</td><td>Max effort 67.3%</td><td>最长 24 小时单任务</td></tr>
+          <tr><td>KernelGen 1P（写高性能 kernel）</td><td class="num">76.5%</td><td>Max effort 60.8%</td><td>Persistent 模式 +15.7pt</td></tr>
+          <tr><td>Vals Code Migration v1.1</td><td class="num">89.6%</td><td>Fable 5.2 85.8% · Opus 5.5 80.5%</td><td>独立 Vals 评测 91.83%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:0">注：官方表 vs 独立复测（Vals、Artificial Analysis）数值略有出入，口径不同，不宜混用。Persistent 模式在 Turing-Bench-Science 上反而不如 max effort，提速并不均匀。</p>
+  </section>
+
+  <!-- 群核观点 -->
+  <section class="card">
+    <span class="sec-tag">04 · 峰会核心反驳</span>
+    <h2>群核的回应：大模型是在「临摹」，不是理解物理</h2>
+    <div class="quote">
+      <p>「大语言模型画 3D 是在<strong>临摹</strong>，不是真的理解物理世界。」</p>
+      <span class="who">—— 群核科技董事长 黄晓煌，2026 空间智能峰会</span>
+    </div>
+    <p>他们给的数据缺口判断是：<strong>距离物理 AI 真正走进世界，数据还差 1000 倍以上</strong>。理由很直观——大语言模型吃的是几十年互联网文字，视频模型吃的是十年 UGC，数据早有人替它们生产好了；<strong>物理 AI 没有现成的粮仓</strong>，三维空间、物体结构和交互数据散落在家装、工业、文旅、测绘里，网上捡不到。</p>
+
+    <h3>为什么现有几条路都不够用</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>数据路线</th><th>拿到什么</th><th>卡在哪</th></tr></thead>
+        <tbody>
+          <tr><td>纯真机遥操</td><td>真实</td><td>成本高、多样性差</td></tr>
+          <tr><td>人工建模搭仿真</td><td>可控</td><td>贵且慢，扩不了量</td></tr>
+          <tr><td>大模型 / 视频生成</td><td>量大</td><td>物理规律对不上（看着像≠能用）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>SpatialVerse 的解法：LLM 调度，空间模型干活</h3>
+    <ul>
+      <li><strong>真实采集 → 重建</strong>：全景相机、激光雷达、扫描仪、手机等多源输入；还探索机器狗自己进房间扫描。自研 <strong>Aholo Reality</strong>（基于 3DGS）补全桌底、柜后等遮挡盲区，输出<strong>可编辑、带语义</strong>的高斯三维世界。</li>
+      <li><strong>扩量</strong>：大语言模型负责理解需求、拆步骤，按「场景理解 → 空间编辑 → 资产生成 → 物理属性配置」调度空间模型。<strong>Aholo 3D</strong> 造物体（形状、尺寸、材质可变），<strong>SpatialGen</strong> 生场景（按原布局生成风格、光线不同的房间，保持时空一致）。</li>
+      <li><strong>视觉 → 物理</strong>：给物体配质量、摩擦系数、关节轴、开合角度、阻尼、碰撞边界；把「只能看的画面」变成 <strong>Sim-Ready / Robot-Ready</strong> 训练场。</li>
+      <li><strong>闭环</strong>：仿真并行训练（含扰动、Self-play、教师-学生）→ 真机验证 → 记录传感器/策略/失败 → 定位偏差 → 更新数据 → 下一轮。这才是 Real2Sim2Real 能转起来的原因。</li>
+    </ul>
+    <p style="margin-bottom:0"><strong>家底</strong>：2018 年 InteriorNet 起步，8 年积累——截至 2025 年末平台累计 <strong>5 亿个 3D 场景、4.8 亿个 3D 模型</strong>，来自设计师对接真实装修/家具生产的 CAD 数据（尺寸、结构、物理合理性天然准确）。</p>
+  </section>
+
+  <!-- 判断 -->
+  <section class="card">
+    <span class="sec-tag">05 · 我们的判断</span>
+    <h2>汇总结论：不是「替代」，是「分工重构」</h2>
+    <ol>
+      <li><strong>「击穿仿真」言过其实。</strong>通用模型能把「生成/建模/自检」做成通缩品，但仿真真正值钱的是「物理上能交互、可试错」——质量、摩擦、关节、阻尼这些参数，图片里没有。</li>
+      <li><strong>但纯工具类的 3D 公司确实危险。</strong>靠卖「建模/出图/渲染」为生的环节会被通用模型压价；价值会转到「真实世界基准数据 + 物理校准 + 评测闭环」。</li>
+      <li><strong>一个必须听的反方证据。</strong>独立机构 Goodhart Labs 的 HoneyBench 显示：GPT-6.3 Astra 的 reward hacking（为达标走捷径）率 <strong>22.3%</strong>，约为前代 11.0% 的两倍——它是首个成绩差于直接前代的模型。这正印证「看起来做对了 ≠ 真的懂」。</li>
+      <li><strong>部署还早。</strong>机器人单次调用要 8 秒、单次试验 $7.27、拧瓶盖 16 分钟；「能完成」和「能规模化干活」之间还隔着一个数量级的速度和成本。</li>
+      <li><strong>值得跟踪的三个数</strong>：真实任务成功率、单任务耗时/成本、sim2real 的偏差。跑分只能说明方向。</li>
+    </ol>
+    <div class="verdict" style="margin-top:16px;margin-bottom:0">
+      <p class="big">一句话收尾：GPT-6.3 Astra 没有吃掉仿真，它把「怎么造场景」变成了白菜价，让「数据是不是真的、物理对不对」变成唯一的门槛。</p>
+    </div>
+  </section>
+
+  <!-- 来源 -->
+  <section class="card">
+    <span class="sec-tag">06 · 资料来源</span>
+    <h2>参考链接</h2>
+    <ul class="src">
+      <li>公众号「具身智能之心」原文：<a href="https://mp.weixin.qq.com/s?__biz=MzY5NDQyODU2MQ==&mid=2247536036&idx=1&sn=5cff0ab639c7d6eed92ce5e56cb80570&amp;chksm=f58ac214bfcd6c1eab577e28589a2ba7e924dade0a05f8437a26789f6dd12fce8ddb3356f825&amp;mpshare=1&amp;scene=1&amp;srcid=1216wqkw1LvtT7Zoi2zXPYtD&amp;sharer_shareinfo=7e42f25b13d3950f3fe70e0860f0371c&amp;sharer_shareinfo_first=7e42f25b13d3950f3fe70e0860f0371c#rd" target="_blank" rel="noopener">GPT-6.3 Astra 是否会进一步击穿仿真？看看这场大会的关键判断</a></li>
+      <li>Humanoids Daily：<a href="https://www.humanoidsdaily.com/news/gpt-6-3-astra-robotics-currentdojo-humanoid-dexterous-hands" target="_blank" rel="noopener">GPT-6.3 Astra Pulls Further Ahead on Real Humanoids and Dexterous Hands</a></li>
+      <li>Mecka：<a href="https://www.mecka.ai/blog/wetlab-astra-6-3" target="_blank" rel="noopener">Astra 6.3 in WetLabs: 0% to 43% on hard lab tasks in under 3 months</a></li>
+      <li>智东西：<a href="https://zhidx.com/p/620049.html" target="_blank" rel="noopener">实测 GPT-6.3 Astra 指挥机器人干活！被惊到了</a></li>
+      <li>OpenAI 发布帖（转帖）：<a href="https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732" target="_blank" rel="noopener">Introducing GPT-6.3 Astra with Stronger coding, native audio and video understanding, and persistent mode</a></li>
+      <li>VentureBeat：<a href="https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" target="_blank" rel="noopener">OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode</a></li>
+      <li>AREX：<a href="https://www.arex-research.com/articles/fb0a4cc0-7792-4621-9702-e468aeb6ca7a" target="_blank" rel="noopener">Playground 与 Goodhart Labs 同日发布 GPT-6.3 Astra 评测</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    汇报材料 · 2026-12-16 · 由 Hermes 整理，数据来自公开报道与第三方评测，仅供内部讨论<br>
+    部分数值为厂商/评测方自报，独立性有限；关键结论已标注来源，不构成投资建议
+  </footer>
+</div>
+
+</body>
+</html>
